@@ -1,0 +1,18 @@
+<h2>Input Pembelian</h2>
+
+<div class="form-card">
+    <form method="POST" action="/pembelian">
+        
+        <label>Produk</label>
+        <select name="produk_id" required>
+            <% produk.forEach(p => { %>
+                <option value="<%= p.id %>"><%= p.nama %></option>
+            <% }) %>
+        </select>
+
+        <label>Jumlah</label>
+        <input type="number" name="qty" min="1" required>
+
+        <button type="submit" class="btn">Simpan</button>
+    </form>
+</div>

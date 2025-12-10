@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="chat-container">
+    <h2>AI Chatbot</h2>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <div class="input-area">
+        <input type="text" id="message" placeholder="Ketik pesan...">
+        <button onclick="sendMessage()">Kirim</button>
+    </div>
+</div>
+
+<script>
+// Kirim pesan ke server
+async function sendMessage() {
+    const msg = document.getElementById("message").value.trim();
+    if (!msg) return;
+
+    const box = document.getElementById("chat-box");
+
+    // Tampilkan pesan user
+    box.innerHTML += `<div class="bubble user">${msg}</div>`;
+    document.getElementById("message").value = "";
+
+    // Kirim ke backend
+    const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+    });
+
+    const data = await res.json();
+
+    // Tampilkan balasan dari AI
+    box.innerHTML += `<div class="bubble bot">${data.reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+}
+
+// 🔥 Kirim pesan saat tekan ENTER
+document.getElementById("message").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>

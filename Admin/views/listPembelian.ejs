@@ -1,0 +1,25 @@
+<h2>List Pembelian</h2>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Produk</th>
+            <th>Jumlah</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <% data.forEach(row => { %>
+            <tr>
+                <td><%= row.nama %></td>
+                <td><%= row.qty %></td>
+                <td><%= row.created_at.toLocaleString() %></td>
+                <td>
+                    <a href="/pembelian/cancel/<%= row.id %>" class="btn-delete">Cancel</a>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
